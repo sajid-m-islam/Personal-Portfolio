@@ -1,12 +1,56 @@
-/* Simple, modern styling that complements existing variables in index.css */
-
-/* Import a modern system font */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 
 /* Apply the modern font across the site */
 body {
     font-family: "Inter", var(--sans);
     -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    text-align: center;
+}
+
+.site-footer .linkedin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted, #5a5a5a);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.site-footer .linkedin-link:hover,
+.site-footer .linkedin-link:focus-visible {
+    color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.site-footer .linkedin-icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
 }
 
 /* Layout helpers */

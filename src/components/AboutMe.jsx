@@ -14,6 +14,19 @@ export default function AboutMe() {
                 </p>
             </div>
             <div>
+                <h4>Experience:</h4>
+                <ul>
+                    <li>Undergraduate Researcher, ESNAIL Lab UVA</li>
+                    <ul>
+                        <li>
+                            Developed machine learning pipelines to predict
+                            material transport properties
+                        </li>
+                        <li>Trained Random Forest and XGBoost models</li>
+                    </ul>
+                </ul>
+            </div>
+            <div>
                 <h4>Skills:</h4>
                 <ul>
                     <li>Python</li>
