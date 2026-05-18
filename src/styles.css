@@ -1,0 +1,178 @@
+/* Simple, modern styling that complements existing variables in index.css */
+
+/* Import a modern system font */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* Apply the modern font across the site */
+body {
+    font-family: "Inter", var(--sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Layout helpers */
+.container {
+    max-width: 980px;
+    margin: 28px auto;
+    padding: 28px;
+    box-sizing: border-box;
+}
+
+/* Navigation */
+.site-nav {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 12px;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.02));
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(6px);
+}
+
+.site-nav button {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition:
+        transform 0.14s ease,
+        box-shadow 0.14s ease,
+        border-color 0.14s ease;
+}
+
+.site-nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Active link indicator for react-router NavLink */
+.site-nav a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 600;
+    box-shadow: 0 8px 20px var(--accent-bg);
+    border-radius: 8px;
+}
+
+.site-nav button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--accent-border);
+}
+
+/* Page title */
+.page-title {
+    margin: 12px 0 24px;
+    color: var(--text-h);
+}
+
+/* Cards / panels */
+.card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* Projects grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+/* Contact form */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+    transition:
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.contact-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 500;
+    color: var(--text-h);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+}
+
+/* Focus styles for inputs and the whole form */
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px var(--accent-bg);
+}
+
+.contact-form:focus-within {
+    border-color: var(--accent-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form button[type="submit"] {
+    align-self: start;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(90deg, var(--accent), #7e3aff);
+    color: white;
+    cursor: pointer;
+    transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease;
+}
+
+.contact-form button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+/* Utility */
+.lead {
+    color: var(--text);
+    max-width: 66ch;
+    margin: 8px auto 18px;
+}
+
+@media (max-width: 1024px) {
+    .container {
+        padding: 20px;
+        margin: 18px auto;
+    }
+
+    .site-nav {
+        gap: 6px;
+        padding: 10px 8px;
+    }
+}
